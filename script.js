@@ -4,6 +4,7 @@
   let current = 0;
   let autoTimer = null;
   let dmTimer = null;
+  let countdownTimer = null;
   let soundOn = false;
   let audioCtx = null;
   let chordLoop = null;
@@ -13,10 +14,8 @@
   const startWithSound = document.getElementById('startWithSound');
   const startSilent = document.getElementById('startSilent');
   const soundToggle = document.getElementById('soundToggle');
-  const progressDots = document.getElementById('progressDots');
-  const prevBtn = document.getElementById('prevBtn');
-  const nextBtn = document.getElementById('nextBtn');
-  const navHint = document.getElementById('navHint');
+  const reelBar = document.getElementById('reelBar');
+  const stageEl = document.getElementById('stage');
   const dmTyped = document.getElementById('dmTyped');
   const dmStatus = document.getElementById('dmStatus');
   const vinylDisc = document.getElementById('vinylDisc');
@@ -25,16 +24,14 @@
   const trackList = document.getElementById('trackList');
   const trackCount = document.getElementById('trackCount');
   const trackNote = document.getElementById('trackNote');
-  const toPosterBtn = document.getElementById('toPosterBtn');
+  const countdownNum = document.getElementById('countdownNum');
   const headlineForm = document.getElementById('headlineForm');
   const headlineInput = document.getElementById('headlineInput');
   const posterHeadline = document.getElementById('posterHeadline');
-  const encoreBtn = document.getElementById('encoreBtn');
-  const replayBtn = document.getElementById('replayBtn');
-  const reelBar = document.getElementById('reelBar');
   const copyHandleBtn = document.getElementById('copyHandleBtn');
   const copyStatus = document.getElementById('copyStatus');
-  const stageEl = document.querySelector('.stage');
+  const encoreBtn = document.getElementById('encoreBtn');
+  const replayBtn = document.getElementById('replayBtn');
 
   const tracks = [
     { num: '01', title: 'Fearless Leaps', color: '#ff6b35', freqs: [220, 261.63, 329.63, 392], wish: 'May you say yes to the bold ideas that give you butterflies.' },
@@ -43,18 +40,14 @@
     { num: '04', title: 'Pure Good Energy', color: '#2ec4b6', freqs: [164.81, 196, 246.94, 293.66], wish: 'Zero drama, lighter shoulders, and joy that stays effortlessly.' }
   ];
 
-  // ---------- Geometric Starburst Canvas ----------
+  // ---------- Starburst Canvas ----------
   const canvas = document.getElementById('burstCanvas');
   const ctx = canvas.getContext('2d');
-  let W = 0;
-  let H = 0;
+  let W = 0; let H = 0;
   const rays = [];
   const colors = ['#ff6b35', '#ffb703', '#e63973', '#2ec4b6', '#fdf3e7'];
 
-  function resize() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-  }
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
 
   function starburst(x = W / 2, y = H / 3, tint = null) {
     const c = tint || colors[Math.floor(Math.random() * colors.length)];
@@ -62,46 +55,24 @@
     for (let i = 0; i < count; i++) {
       const a = (Math.PI * 2 * i) / count;
       const spd = 3 + Math.random() * 4.2;
-      rays.push({
-        x, y,
-        vx: Math.cos(a) * spd,
-        vy: Math.sin(a) * spd,
-        life: 1,
-        color: i % 3 === 0 ? '#fdf3e7' : c,
-        size: i % 2 === 0 ? 4 : 2.5
-      });
+      rays.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, life: 1, color: i % 3 === 0 ? '#fdf3e7' : c, size: i % 2 === 0 ? 4 : 2.5 });
     }
   }
 
   function encoreShow(n = 4) {
     for (let i = 0; i < n; i++) {
-      setTimeout(() => starburst(W * (0.18 + Math.random() * 0.64), H * (0.18 + Math.random() * 0.42)), i * 280);
+      setTimeout(() => starburst(W * (0.18 + Math.random() * 0.64), H * (0.18 + Math.random() * 0.42)), i * 290);
     }
   }
 
   function loop() {
     ctx.clearRect(0, 0, W, H);
     for (let i = rays.length - 1; i >= 0; i--) {
-      const r = rays[i];
-      const ox = r.x;
-      const oy = r.y;
-      r.x += r.vx;
-      r.y += r.vy;
-      r.vx *= 0.96;
-      r.vy *= 0.96;
-      r.life -= 0.018;
-      if (r.life <= 0) {
-        rays.splice(i, 1);
-        continue;
-      }
-      ctx.globalAlpha = r.life;
-      ctx.strokeStyle = r.color;
-      ctx.lineWidth = r.size;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(ox, oy);
-      ctx.lineTo(r.x + r.vx * 2.2, r.y + r.vy * 2.2);
-      ctx.stroke();
+      const r = rays[i]; const ox = r.x; const oy = r.y;
+      r.x += r.vx; r.y += r.vy; r.vx *= 0.96; r.vy *= 0.96; r.life -= 0.018;
+      if (r.life <= 0) { rays.splice(i, 1); continue; }
+      ctx.globalAlpha = r.life; ctx.strokeStyle = r.color; ctx.lineWidth = r.size; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(r.x + r.vx * 2.2, r.y + r.vy * 2.2); ctx.stroke();
     }
     ctx.globalAlpha = 1;
     requestAnimationFrame(loop);
@@ -110,7 +81,7 @@
   resize();
   loop();
 
-  // ---------- Groovy Rhodes-Style Web Audio ----------
+  // ---------- Warm Rhodes Audio ----------
   function ensureAudio() {
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -121,7 +92,7 @@
     return audioCtx;
   }
 
-  function playChord(freqs, dur = 1.65, vol = 0.035) {
+  function playChord(freqs, dur = 1.75, vol = 0.035) {
     const ac = ensureAudio();
     if (!ac) return;
     const now = ac.currentTime;
@@ -135,8 +106,7 @@
       g.gain.exponentialRampToValueAtTime(vol, now + 0.04 + idx * 0.03);
       g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
       osc.connect(g).connect(ac.destination);
-      osc.start(now);
-      osc.stop(now + dur + 0.05);
+      osc.start(now); osc.stop(now + dur + 0.05);
     });
   }
 
@@ -147,53 +117,38 @@
     soundToggle.setAttribute('aria-pressed', 'true');
     ensureAudio();
     if (chordLoop) clearInterval(chordLoop);
-    playChord(tracks[chordStep % tracks.length].freqs);
-    chordStep++;
+    playChord(tracks[chordStep % tracks.length].freqs); chordStep++;
     chordLoop = setInterval(() => {
       if (!soundOn) return;
-      playChord(tracks[chordStep % tracks.length].freqs);
-      chordStep++;
-    }, 1850);
+      playChord(tracks[chordStep % tracks.length].freqs); chordStep++;
+    }, 1950);
   }
-
   function stopMusic() {
     soundOn = false;
     soundToggle.classList.remove('playing');
     soundToggle.setAttribute('aria-pressed', 'false');
-    if (chordLoop) {
-      clearInterval(chordLoop);
-      chordLoop = null;
-    }
+    if (chordLoop) { clearInterval(chordLoop); chordLoop = null; }
   }
-
   soundToggle.addEventListener('click', () => (soundOn ? stopMusic() : startMusic()));
 
-  // ---------- Progress Dots & Reel Bar ----------
-  scenes.forEach((_, i) => {
-    const d = document.createElement('button');
-    d.type = 'button';
-    d.className = 'progress-dot';
-    d.setAttribute('aria-label', `Scene ${i + 1}`);
-    d.addEventListener('click', () => goTo(i));
-    progressDots.appendChild(d);
-
-    const seg = document.createElement('div');
-    seg.className = 'reel-seg';
-    seg.innerHTML = '<span class="reel-fill"></span>';
-    reelBar.appendChild(seg);
+  // ---------- Live Story Reel ----------
+  const reelFills = [];
+  scenes.forEach(() => {
+    const seg = document.createElement('div'); seg.className = 'reel-seg';
+    const fill = document.createElement('span'); fill.className = 'reel-fill';
+    seg.appendChild(fill); reelBar.appendChild(seg); reelFills.push(fill);
   });
 
-  function updateHud() {
-    progressDots.querySelectorAll('.progress-dot').forEach((d, i) => {
-      d.classList.toggle('active', i === current);
-      d.classList.toggle('done', i < current);
+  function updateReel(idx, ms) {
+    reelFills.forEach((fill, i) => {
+      fill.style.transition = 'none';
+      if (i < idx) fill.style.width = '100%';
+      else if (i === idx) {
+        fill.style.width = '0%'; void fill.offsetWidth;
+        if (ms > 0) { fill.style.transition = `width ${ms}ms linear`; fill.style.width = '100%'; }
+        else { fill.style.transition = 'width 0.4s ease'; fill.style.width = '100%'; }
+      } else fill.style.width = '0%';
     });
-    reelBar.querySelectorAll('.reel-seg').forEach((seg, i) => {
-      seg.classList.toggle('filled', i <= current);
-    });
-    prevBtn.disabled = current === 0;
-    nextBtn.style.visibility = current === total - 1 ? 'hidden' : 'visible';
-    navHint.textContent = current === 4 ? 'Spin all 4 tracks!' : 'Tap Next anytime';
   }
 
   window.addEventListener('pointermove', (e) => {
@@ -202,62 +157,49 @@
     stageEl.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
   });
 
-  if (copyHandleBtn) {
-    copyHandleBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText('@i_m_manish_chouhan');
-        copyStatus.textContent = 'Copied @i_m_manish_chouhan — drop it in your story!';
-      } catch {
-        copyStatus.textContent = 'Mention @i_m_manish_chouhan in your story!';
-      }
-      if (soundOn) playChord(tracks[0].freqs, 1.0, 0.04);
-    });
-  }
-
-  // ---------- Typing -> Backspace -> Retype ----------
+  // ---------- DM Rewrite Animation ----------
   function runDmSequence() {
     clearTimeout(dmTimer);
     const first = 'hny 2027 kirti!!';
     const second = "Let's make this one unforgettable.";
-    let i = 0;
-    dmStatus.textContent = 'typing draft #1...';
-    dmTyped.textContent = '';
+    let i = 0; dmStatus.textContent = 'typing draft #1...'; dmTyped.textContent = '';
 
     function typeFirst() {
-      if (current !== 2) return;
-      if (i <= first.length) {
-        dmTyped.textContent = first.slice(0, i++);
-        dmTimer = setTimeout(typeFirst, 58);
-      } else {
-        dmStatus.textContent = 'nope. too basic. deleting...';
-        dmTimer = setTimeout(eraseFirst, 750);
-      }
+      if (i <= first.length) { dmTyped.textContent = first.slice(0, i++); dmTimer = setTimeout(typeFirst, 68); }
+      else { dmStatus.textContent = 'nope. too basic. deleting...'; dmTimer = setTimeout(eraseFirst, 900); }
     }
-
     function eraseFirst() {
-      if (current !== 2) return;
-      if (i >= 0) {
-        dmTyped.textContent = first.slice(0, i--);
-        dmTimer = setTimeout(eraseFirst, 34);
-      } else {
-        i = 0;
-        dmStatus.textContent = 'much better.';
-        dmTimer = setTimeout(typeSecond, 320);
-      }
+      if (i >= 0) { dmTyped.textContent = first.slice(0, i--); dmTimer = setTimeout(eraseFirst, 40); }
+      else { i = 0; dmStatus.textContent = 'much better.'; dmTimer = setTimeout(typeSecond, 380); }
     }
-
     function typeSecond() {
-      if (current !== 2) return;
-      if (i <= second.length) {
-        dmTyped.textContent = second.slice(0, i++);
-        dmTimer = setTimeout(typeSecond, 46);
-      } else {
-        dmStatus.textContent = 'ready to press track 2027!';
-        scheduleAuto(1800);
-      }
+      if (i <= second.length) { dmTyped.textContent = second.slice(0, i++); dmTimer = setTimeout(typeSecond, 58); }
+      else dmStatus.textContent = 'ready to press track 2027!';
     }
-
     typeFirst();
+  }
+
+  // ---------- Countdown ----------
+  function runCountdown() {
+    clearInterval(countdownTimer);
+    let n = 3;
+    countdownNum.textContent = '3';
+    countdownNum.classList.add('pop');
+    setTimeout(() => countdownNum.classList.remove('pop'), 320);
+    if (soundOn) playChord(tracks[0].freqs, 1.0, 0.04);
+    countdownTimer = setInterval(() => {
+      n--;
+      if (n <= 0) {
+        clearInterval(countdownTimer);
+        countdownNum.textContent = '✦';
+        encoreShow(3);
+        return;
+      }
+      countdownNum.textContent = String(n);
+      countdownNum.classList.add('pop');
+      setTimeout(() => countdownNum.classList.remove('pop'), 320);
+      if (soundOn) playChord(tracks[3 - n].freqs, 1.0, 0.04);
+    }, 2100);
   }
 
   // ---------- Vinyl Tracks ----------
@@ -265,8 +207,7 @@
     trackList.innerHTML = '';
     tracks.forEach((t, idx) => {
       const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'track-btn';
+      btn.type = 'button'; btn.className = 'track-btn';
       btn.innerHTML = `<span class="track-num">${t.num}</span><span>${t.title}</span>`;
       btn.addEventListener('click', () => {
         playedTracks.add(idx);
@@ -281,17 +222,20 @@
         starburst(W * 0.5, H * 0.35, t.color);
         if (soundOn) playChord(t.freqs, 1.5, 0.055);
         if (playedTracks.size === tracks.length) {
-          toPosterBtn.classList.add('show');
           encoreShow(3);
+          clearAuto();
+          autoTimer = setTimeout(() => goTo(current + 1), 2600);
         }
       });
       trackList.appendChild(btn);
     });
   }
   buildTracks();
-  toPosterBtn.addEventListener('click', () => goTo(5));
 
-  // ---------- Custom Poster Headline ----------
+  headlineInput.addEventListener('focus', () => {
+    if (scenes[current].dataset.scene === 'poster') { clearAuto(); updateReel(current, 0); }
+  });
+
   headlineForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const val = headlineInput.value.trim();
@@ -300,65 +244,54 @@
     headlineInput.value = '';
     starburst(W * 0.35, H * 0.45, '#ffb703');
     if (soundOn) playChord(tracks[1].freqs, 1.2, 0.05);
+    schedule(4500);
   });
 
-  // ---------- Navigation ----------
-  function clearAuto() {
-    if (autoTimer) {
-      clearTimeout(autoTimer);
-      autoTimer = null;
-    }
-  }
-  function scheduleAuto(ms) {
-    clearAuto();
-    autoTimer = setTimeout(() => {
-      if (current < total - 1) goTo(current + 1);
-    }, ms);
-  }
+  // ---------- Auto-Play Engine ----------
+  function clearAuto() { if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; } }
+  function schedule(ms) { clearAuto(); autoTimer = setTimeout(() => { if (current < total - 1) goTo(current + 1); }, ms); }
 
   function goTo(idx) {
-    clearAuto();
-    clearTimeout(dmTimer);
+    clearAuto(); clearTimeout(dmTimer); clearInterval(countdownTimer);
     current = Math.max(0, Math.min(total - 1, idx));
     scenes.forEach((sc, i) => sc.classList.toggle('active', i === current));
-    updateHud();
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
-    if (current === 0) scheduleAuto(4200);
-    else if (current === 1) scheduleAuto(4200);
-    else if (current === 2) runDmSequence();
-    else if (current === 3) {
-      encoreShow(2);
-      scheduleAuto(4200);
-    } else if (current === 5) {
-      encoreShow(3);
-    } else if (current === 6) {
-      encoreShow(4);
-    }
+    const sc = scenes[current];
+    const kind = sc.dataset.scene || '';
+    const isInteractive = sc.dataset.interactive === 'true';
+    const dur = Number(sc.dataset.duration || 0);
+
+    updateReel(current, isInteractive ? 0 : dur);
+
+    if (kind === 'dm') runDmSequence();
+    if (kind === 'countdown') runCountdown();
+    if (kind === 'drop') encoreShow(5);
+    if (kind === 'poster') encoreShow(2);
+    if (kind === 'finale') encoreShow(4);
+    if (current === 9) encoreShow(2);
+
+    if (!isInteractive && dur > 0) schedule(dur);
   }
 
-  prevBtn.addEventListener('click', () => goTo(current - 1));
-  nextBtn.addEventListener('click', () => goTo(current + 1));
-  encoreBtn.addEventListener('click', () => encoreShow(5));
-  replayBtn.addEventListener('click', () => {
-    playedTracks.clear();
-    trackCount.textContent = '0';
-    trackNote.textContent = 'Pick Track 01 to drop the needle!';
-    vinylDisc.classList.remove('spinning');
-    vinylLabelNum.textContent = '00';
-    toPosterBtn.classList.remove('show');
-    buildTracks();
-    goTo(0);
+  copyHandleBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('@i_m_manish_chouhan');
+      copyStatus.textContent = 'Copied @i_m_manish_chouhan — drop it in your story!';
+    } catch {
+      copyStatus.textContent = 'Mention @i_m_manish_chouhan in your story!';
+    }
+    if (soundOn) playChord(tracks[0].freqs, 1.0, 0.04);
   });
 
-  startWithSound.addEventListener('click', () => {
-    introGate.classList.add('hidden');
-    startMusic();
-    goTo(0);
+  encoreBtn.addEventListener('click', () => encoreShow(5));
+  replayBtn.addEventListener('click', () => {
+    playedTracks.clear(); trackCount.textContent = '0';
+    trackNote.textContent = 'Pick Track 01 to drop the needle!';
+    vinylDisc.classList.remove('spinning'); vinylLabelNum.textContent = '00';
+    buildTracks(); goTo(0);
   });
-  startSilent.addEventListener('click', () => {
-    introGate.classList.add('hidden');
-    goTo(0);
-  });
-  updateHud();
+
+  startWithSound.addEventListener('click', () => { introGate.classList.add('hidden'); startMusic(); goTo(0); });
+  startSilent.addEventListener('click', () => { introGate.classList.add('hidden'); goTo(0); });
 })();
