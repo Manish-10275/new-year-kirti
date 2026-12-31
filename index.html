@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1f1419" />
   <title>Happy New Year 2027, Kirti</title>
-  <meta name="description" content="A retro-groove vinyl poster New Year 2027 edition pressed exclusively for Kirti." />
+  <meta name="description" content="A 3-minute retro-groove vinyl poster New Year 2027 film pressed exclusively for Kirti." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231f1419'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23ff6b35'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%231f1419'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23ffb703'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%231f1419'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,13 +15,14 @@
 <body>
   <canvas id="burstCanvas" aria-hidden="true"></canvas>
   <div class="risograph-grain" aria-hidden="true"></div>
+  <div id="reelBar" class="reel-bar" aria-hidden="true"></div>
 
   <!-- Intro Gate -->
   <div id="introGate" class="gate-backdrop" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
     <div class="ticket-card">
-      <div class="ticket-strip">LIMITED PRESSING &middot; SIDE A / 2027</div>
+      <div class="ticket-strip">3-MIN VINYL FILM &middot; SIDE A / 2027</div>
       <h1 id="gateTitle" class="gate-title">Hey, <span>Kirti</span></h1>
-      <p class="gate-copy">Someone cued up a limited-edition New Year vinyl just for you. Ready to drop the needle?</p>
+      <p class="gate-copy">Turn up the volume, lean back, and let this 3-minute New Year pressing spin just for you.</p>
       <div class="gate-actions">
         <button id="startWithSound" class="btn btn-hot" type="button">Spin with sound</button>
         <button id="startSilent" class="btn btn-outline" type="button">Quiet press</button>
@@ -29,43 +30,90 @@
     </div>
   </div>
 
-  <div id="reelBar" class="reel-bar" aria-hidden="true"></div>
-
-  <!-- Top HUD -->
+  <!-- Minimal Top HUD (No Next/Back buttons) -->
   <header class="hud">
     <div class="edition-tag">EDITION 01 &middot; KIRTI</div>
-    <nav id="progressDots" class="progress-dots" aria-label="Story scenes"></nav>
     <button id="soundToggle" class="icon-btn" type="button" aria-label="Toggle music" aria-pressed="false" title="Toggle music">
       <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v3"/></svg>
       <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="5" y1="5" x2="19" y2="19"/></svg>
     </button>
   </header>
 
-  <main class="stage">
-    <!-- Scene 0: Opening -->
-    <section class="scene active" data-scene="0">
+  <main class="stage" id="stage">
+    <!-- 0 -->
+    <section class="scene active" data-duration="6500">
       <div class="scene-inner center-text">
-        <p class="kicker anim-in">Track 00 &middot; Intro</p>
+        <p class="kicker anim-in">Track 00 &middot; Needle Drop</p>
         <h2 class="display-xl anim-in d1">Yo, <em>Kirti!</em></h2>
-        <p class="subline anim-in d2">Quick question before 2026 fades out...</p>
-        <p class="serif-note anim-in d3">Do you even realize how rare your energy is?</p>
+        <p class="subline anim-in d2">Hold on for three minutes before the clock hits twelve.</p>
       </div>
     </section>
 
-    <!-- Scene 1: Realization -->
-    <section class="scene" data-scene="1">
+    <!-- 1 -->
+    <section class="scene" data-duration="7500">
       <div class="scene-inner center-text">
-        <p class="kicker anim-in">Side A wraps up</p>
+        <p class="kicker anim-in">Quick question</p>
+        <h2 class="display-md anim-in d1">Do you even realize how rare your energy is?</h2>
+        <p class="serif-note anim-in d2">effortlessly cool, fiercely real, impossible to copy.</p>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="scene" data-duration="8000">
+      <div class="scene-inner center-text">
+        <p class="kicker anim-in">Side A fading out</p>
         <h2 class="display-md anim-in d1">2026 had its plot twists, loud laughs &amp; late nights.</h2>
         <div class="marquee-bar anim-in d2" aria-hidden="true">
           <span>NOW CUEING &bull; TRACK 2027 &bull; GOOD VIBES ONLY &bull;</span>
         </div>
-        <p class="subline anim-in d3">Time to flip the record and turn the volume all the way up.</p>
+        <p class="subline anim-in d3">Time to flip the record and turn the dial all the way up.</p>
       </div>
     </section>
 
-    <!-- Scene 2: Typing -> Backspace -> Retype DM -->
-    <section class="scene" data-scene="2">
+    <!-- 3 -->
+    <section class="scene" data-duration="9000">
+      <div class="scene-inner center-text">
+        <p class="kicker anim-in">Tracklist rewind</p>
+        <h2 class="display-md anim-in d1">Every single highlight of 2026 left a mark...</h2>
+        <div class="recap-chips anim-in d2">
+          <span>big bold moves</span>
+          <span>sunset drives</span>
+          <span>honest laughs</span>
+          <span>lessons earned</span>
+        </div>
+        <p class="serif-note anim-in d3">and you handled every verse like a headliner.</p>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="scene" data-duration="9000">
+      <div class="scene-inner center-text">
+        <p class="kicker anim-in">Between tracks</p>
+        <h2 class="display-md anim-in d1">Not every song this year was an easy listen.</h2>
+        <p class="subline anim-in d2">A few stretches tested your patience, your calm, your drive—and still you stood tall and kept your rhythm.</p>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="scene" data-duration="9500">
+      <div class="scene-inner center-text">
+        <p class="kicker anim-in">Liner note</p>
+        <h2 class="display-md anim-in d1">I'm genuinely glad our paths crossed this year, Kirti.</h2>
+        <p class="serif-note anim-in d2">good people make every year sound better.</p>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="scene" data-duration="8000">
+      <div class="scene-inner center-text">
+        <p class="kicker anim-in">Almost happened</p>
+        <h2 class="display-md anim-in d1">I opened my phone to send a quick "HNY"...</h2>
+        <p class="subline anim-in d2">and stopped cold before hitting send.</p>
+      </div>
+    </section>
+
+    <!-- 7: Typing -> Backspace -> Retype -->
+    <section class="scene" data-scene="dm" data-duration="11000">
       <div class="scene-inner center-text">
         <p class="kicker anim-in">Rewriting the script</p>
         <div class="dm-box anim-in d1">
@@ -77,29 +125,61 @@
           <div class="dm-line">
             <span id="dmTyped"></span><span class="dm-caret" aria-hidden="true"></span>
           </div>
-          <div class="dm-status" id="dmStatus">typing a message...</div>
+          <div class="dm-status" id="dmStatus">typing draft #1...</div>
         </div>
         <p class="serif-note anim-in d2">Because a copy-paste wish could never match your vibe.</p>
       </div>
     </section>
 
-    <!-- Scene 3: Bold Kinetic Poster Word -->
-    <section class="scene" data-scene="3">
+    <!-- 8 -->
+    <section class="scene" data-duration="8000">
       <div class="scene-inner center-text">
-        <p class="kicker anim-in">Headline of the year</p>
-        <p class="display-md anim-in d1">Get ready to step into 2027 and</p>
-        <div class="shine-word anim-in d2" aria-label="Shine">
-          <span>S</span><span>H</span><span>I</span><span>N</span><span>E</span>
-        </div>
-        <p class="subline anim-in d3">louder, bolder, and happier than ever before.</p>
+        <p class="kicker anim-in">So instead</p>
+        <h2 class="display-md anim-in d1">Here is a limited pressing made exclusively for one listener tonight.</h2>
+        <p class="subline anim-in d2">Volume up. Eyes wide.</p>
       </div>
     </section>
 
-    <!-- Scene 4: Interactive Vinyl Turntable -->
-    <section class="scene" data-scene="4">
+    <!-- 9: SHINE -->
+    <section class="scene" data-duration="8500">
+      <div class="scene-inner center-text">
+        <p class="kicker anim-in">Headline of the year</p>
+        <div class="shine-word anim-in d1" aria-label="Shine">
+          <span>S</span><span>H</span><span>I</span><span>N</span><span>E</span>
+        </div>
+        <p class="subline anim-in d2">louder, bolder, and happier than ever before.</p>
+      </div>
+    </section>
+
+    <!-- 10: Wishes 1 -->
+    <section class="scene" data-duration="10000">
+      <div class="scene-inner center-text">
+        <p class="kicker anim-in">2027 wishes &middot; Side A</p>
+        <div class="poetic-stack">
+          <p class="poetic-line anim-in">Bold wins that validate every late night you worked for them.</p>
+          <p class="poetic-line anim-in d2">Courage to say no to noise and yes to what sets you on fire.</p>
+          <p class="poetic-line anim-in d3">People who match your loyalty without making you ask.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11: Wishes 2 -->
+    <section class="scene" data-duration="10000">
+      <div class="scene-inner center-text">
+        <p class="kicker anim-in">2027 wishes &middot; Side B</p>
+        <div class="poetic-stack">
+          <p class="poetic-line gold anim-in">Golden-hour drives with windows down and zero destination.</p>
+          <p class="poetic-line gold anim-in d2">Songs that hit different on the exact night you need them.</p>
+          <p class="poetic-line gold anim-in d3">And unstoppable main-headliner energy all twelve months.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12: Interactive Vinyl Turntable -->
+    <section class="scene" data-scene="vinyl" data-interactive="true">
       <div class="scene-inner center-text">
         <p class="kicker">Play your 2027 tracks &middot; <span id="trackCount">0</span> / 4 played</p>
-        <h2 class="display-md">Tap the tracks to spin your New Year wishes</h2>
+        <h2 class="display-md">Spin every track to continue your film</h2>
         <div class="turntable-wrap">
           <div id="vinylDisc" class="vinyl-disc" role="img" aria-label="Spinning vinyl record">
             <div class="vinyl-label" id="vinylLabel">
@@ -110,12 +190,30 @@
           <div class="track-list" id="trackList"></div>
         </div>
         <div id="trackNote" class="track-note" aria-live="polite">Pick Track 01 to drop the needle!</div>
-        <button id="toPosterBtn" class="btn btn-hot hidden-btn" type="button">Reveal your 2027 poster &rarr;</button>
       </div>
     </section>
 
-    <!-- Scene 5: Limited Edition Poster + Custom Headline Maker -->
-    <section class="scene" data-scene="5">
+    <!-- 13: Countdown -->
+    <section class="scene" data-scene="countdown" data-duration="8500">
+      <div class="scene-inner center-text">
+        <p class="kicker anim-in">Cue the encore</p>
+        <div id="countdownNum" class="countdown-num">3</div>
+        <p class="serif-note anim-in d2">2027 is about to drop.</p>
+      </div>
+    </section>
+
+    <!-- 14: 2027 Poster Drop -->
+    <section class="scene" data-scene="drop" data-duration="9500">
+      <div class="scene-inner center-text">
+        <p class="kicker anim-in">Midnight pressing</p>
+        <div class="big-year anim-in d1">2027</div>
+        <h2 class="display-lg anim-in d2">Happy New Year, <em>Kirti.</em></h2>
+        <p class="serif-note anim-in d3">this one is going to be an instant classic.</p>
+      </div>
+    </section>
+
+    <!-- 15: Limited Edition Poster + Headline Printer -->
+    <section class="scene" data-scene="poster" data-duration="32000">
       <div class="scene-inner poster-grid">
         <div class="poster-frame anim-in">
           <div class="poster-top">
@@ -135,9 +233,9 @@
           <p class="kicker">Liner Notes</p>
           <h2 class="display-lg">Happy <em>2027</em>, Kirti.</h2>
           <p class="liner-copy">
-            May this year hand you bold wins that make you grin, golden-hour hangs with people who genuinely get you, unforgettable trips, and the confidence to take up every inch of space you deserve. Here's to making track 2027 an absolute classic.
+            May this year hand you bold wins that make you grin, golden-hour hangs with people who genuinely get you, unforgettable trips, and the confidence to take up every inch of space you deserve. Here's to making track 2027 unforgettable.
           </p>
-          <p class="serif-sign">&mdash; Always in your corner</p>
+          <p class="serif-sign">&mdash; Always in your corner, Manish</p>
 
           <form id="headlineForm" class="headline-form">
             <label for="headlineInput">Print your own 2027 motto on this poster:</label>
@@ -150,8 +248,8 @@
       </div>
     </section>
 
-    <!-- Scene 6: Finale -->
-    <section class="scene" data-scene="6">
+    <!-- 16: Finale + Insta Mention -->
+    <section class="scene" data-scene="finale" data-interactive="true">
       <div class="scene-inner center-text">
         <div class="keepsake-vinyl anim-in">
           <img src="./assets/keepsake.jpg" alt="Vintage vinyl record spinning with colorful tangerine, teal and magenta starburst ribbons" />
@@ -180,12 +278,6 @@
       </div>
     </section>
   </main>
-
-  <footer class="bottom-nav">
-    <button id="prevBtn" class="nav-pill" type="button">&larr; Back</button>
-    <span id="navHint" class="nav-hint">Tap Next anytime</span>
-    <button id="nextBtn" class="nav-pill nav-hot" type="button">Next &rarr;</button>
-  </footer>
 
   <script src="./script.js"></script>
 </body>
