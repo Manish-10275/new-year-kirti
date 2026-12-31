@@ -182,19 +182,43 @@ html, body {
 /* Cinematic story reel bar */
 .reel-bar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 45;
-  display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px;
+  display: flex; gap: 4px;
   padding: 0.55rem 0.9rem 0; pointer-events: none;
 }
-.reel-seg { height: 2.5px; border-radius: 999px; background: rgba(253, 243, 231, 0.16); overflow: hidden; }
-.reel-fill { display: block; width: 0%; height: 100%; background: linear-gradient(90deg, var(--tangerine), var(--marigold)); border-radius: 999px; transition: width 0.48s cubic-bezier(0.16, 1, 0.3, 1); }
+.reel-seg { flex: 1; height: 2.5px; border-radius: 999px; background: rgba(253, 243, 231, 0.16); overflow: hidden; }
+.reel-fill { display: block; width: 0%; height: 100%; background: linear-gradient(90deg, var(--tangerine), var(--marigold)); border-radius: 999px; }
 .reel-seg.filled .reel-fill { width: 100%; }
+
+.recap-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; margin: 1.3rem auto 1rem; max-width: 600px; }
+.recap-chips span {
+  padding: 0.5rem 1.05rem; border-radius: 999px;
+  border: 1.5px solid var(--marigold); background: rgba(255, 107, 53, 0.12);
+  color: var(--vanilla); font-size: 0.88rem; font-weight: 700;
+}
+.poetic-stack { display: grid; gap: 1.25rem; max-width: 680px; margin: 1.2rem auto 0; }
+.poetic-line { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.5rem, 3.9vw, 2.25rem); line-height: 1.32; color: var(--vanilla); }
+.poetic-line.gold { color: var(--marigold); }
+.countdown-num {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(5.5rem, 20vw, 10rem); line-height: 1;
+  color: var(--marigold); text-shadow: 0 0 50px rgba(255, 107, 53, 0.55);
+  margin: 0.8rem 0 1rem;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.countdown-num.pop { transform: scale(1.16); }
+.big-year {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(4.6rem, 16vw, 8.2rem); line-height: 1;
+  color: var(--marigold); text-shadow: 6px 6px 0 var(--tangerine);
+  margin-bottom: 0.8rem;
+}
 
 /* Stage & Cinematic Cross-Fades */
 .stage {
   position: relative; z-index: 10;
   min-height: 100dvh;
   display: flex; align-items: center; justify-content: center;
-  padding: 5.5rem 1.25rem 5.4rem;
+  padding: 4.5rem 1.25rem 3.2rem;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
