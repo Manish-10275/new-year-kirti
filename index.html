@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f1419" />
+  <title>Happy New Year 2027, Kirti</title>
+  <meta name="description" content="A retro-groove vinyl poster New Year 2027 edition pressed exclusively for Kirti." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231f1419'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23ff6b35'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%231f1419'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23ffb703'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%231f1419'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="burstCanvas" aria-hidden="true"></canvas>
+  <div class="risograph-grain" aria-hidden="true"></div>
+
+  <!-- Intro Gate -->
+  <div id="introGate" class="gate-backdrop" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="ticket-card">
+      <div class="ticket-strip">LIMITED PRESSING &middot; SIDE A / 2027</div>
+      <h1 id="gateTitle" class="gate-title">Hey, <span>Kirti</span></h1>
+      <p class="gate-copy">Someone cued up a limited-edition New Year vinyl just for you. Ready to drop the needle?</p>
+      <div class="gate-actions">
+        <button id="startWithSound" class="btn btn-hot" type="button">Spin with sound</button>
+        <button id="startSilent" class="btn btn-outline" type="button">Quiet press</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="reelBar" class="reel-bar" aria-hidden="true"></div>
+
+  <!-- Top HUD -->
+  <header class="hud">
+    <div class="edition-tag">EDITION 01 &middot; KIRTI</div>
+    <nav id="progressDots" class="progress-dots" aria-label="Story scenes"></nav>
+    <button id="soundToggle" class="icon-btn" type="button" aria-label="Toggle music" aria-pressed="false" title="Toggle music">
+      <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v3"/></svg>
+      <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="5" y1="5" x2="19" y2="19"/></svg>
+    </button>
+  </header>
+
+  <main class="stage">
+    <!-- Scene 0: Opening -->
+    <section class="scene active" data-scene="0">
+      <div class="scene-inner center-text">
+        <p class="kicker anim-in">Track 00 &middot; Intro</p>
+        <h2 class="display-xl anim-in d1">Yo, <em>Kirti!</em></h2>
+        <p class="subline anim-in d2">Quick question before 2026 fades out...</p>
+        <p class="serif-note anim-in d3">Do you even realize how rare your energy is?</p>
+      </div>
+    </section>
+
+    <!-- Scene 1: Realization -->
+    <section class="scene" data-scene="1">
+      <div class="scene-inner center-text">
+        <p class="kicker anim-in">Side A wraps up</p>
+        <h2 class="display-md anim-in d1">2026 had its plot twists, loud laughs &amp; late nights.</h2>
+        <div class="marquee-bar anim-in d2" aria-hidden="true">
+          <span>NOW CUEING &bull; TRACK 2027 &bull; GOOD VIBES ONLY &bull;</span>
+        </div>
+        <p class="subline anim-in d3">Time to flip the record and turn the volume all the way up.</p>
+      </div>
+    </section>
+
+    <!-- Scene 2: Typing -> Backspace -> Retype DM -->
+    <section class="scene" data-scene="2">
+      <div class="scene-inner center-text">
+        <p class="kicker anim-in">Rewriting the script</p>
+        <div class="dm-box anim-in d1">
+          <div class="dm-head">
+            <span class="dm-badge">K</span>
+            <strong>Kirti</strong>
+            <span class="dm-live">23:59</span>
+          </div>
+          <div class="dm-line">
+            <span id="dmTyped"></span><span class="dm-caret" aria-hidden="true"></span>
+          </div>
+          <div class="dm-status" id="dmStatus">typing a message...</div>
+        </div>
+        <p class="serif-note anim-in d2">Because a copy-paste wish could never match your vibe.</p>
+      </div>
+    </section>
+
+    <!-- Scene 3: Bold Kinetic Poster Word -->
+    <section class="scene" data-scene="3">
+      <div class="scene-inner center-text">
+        <p class="kicker anim-in">Headline of the year</p>
+        <p class="display-md anim-in d1">Get ready to step into 2027 and</p>
+        <div class="shine-word anim-in d2" aria-label="Shine">
+          <span>S</span><span>H</span><span>I</span><span>N</span><span>E</span>
+        </div>
+        <p class="subline anim-in d3">louder, bolder, and happier than ever before.</p>
+      </div>
+    </section>
+
+    <!-- Scene 4: Interactive Vinyl Turntable -->
+    <section class="scene" data-scene="4">
+      <div class="scene-inner center-text">
+        <p class="kicker">Play your 2027 tracks &middot; <span id="trackCount">0</span> / 4 played</p>
+        <h2 class="display-md">Tap the tracks to spin your New Year wishes</h2>
+        <div class="turntable-wrap">
+          <div id="vinylDisc" class="vinyl-disc" role="img" aria-label="Spinning vinyl record">
+            <div class="vinyl-label" id="vinylLabel">
+              <span id="vinylLabelNum">00</span>
+              <small>2027</small>
+            </div>
+          </div>
+          <div class="track-list" id="trackList"></div>
+        </div>
+        <div id="trackNote" class="track-note" aria-live="polite">Pick Track 01 to drop the needle!</div>
+        <button id="toPosterBtn" class="btn btn-hot hidden-btn" type="button">Reveal your 2027 poster &rarr;</button>
+      </div>
+    </section>
+
+    <!-- Scene 5: Limited Edition Poster + Custom Headline Maker -->
+    <section class="scene" data-scene="5">
+      <div class="scene-inner poster-grid">
+        <div class="poster-frame anim-in">
+          <div class="poster-top">
+            <span>HAPPY NEW YEAR 2027</span>
+            <span>NO. 001 / 001</span>
+          </div>
+          <div class="poster-img-wrap">
+            <img src="./assets/hero.jpg" alt="Bold retro risograph disco ball exploding with tangerine, marigold, teal and magenta starburst fireworks" />
+          </div>
+          <div class="poster-footer">
+            <p class="poster-name">FOR KIRTI</p>
+            <p id="posterHeadline" class="poster-headline">All Gas, Pure Joy.</p>
+          </div>
+        </div>
+
+        <div class="poster-side anim-in d1">
+          <p class="kicker">Liner Notes</p>
+          <h2 class="display-lg">Happy <em>2027</em>, Kirti.</h2>
+          <p class="liner-copy">
+            May this year hand you bold wins that make you grin, golden-hour hangs with people who genuinely get you, unforgettable trips, and the confidence to take up every inch of space you deserve. Here's to making track 2027 an absolute classic.
+          </p>
+          <p class="serif-sign">&mdash; Always in your corner</p>
+
+          <form id="headlineForm" class="headline-form">
+            <label for="headlineInput">Print your own 2027 motto on this poster:</label>
+            <div class="headline-row">
+              <input id="headlineInput" type="text" maxlength="38" placeholder="e.g. Zero Fear, Big Wins" autocomplete="off" />
+              <button class="btn btn-hot" type="submit">Print</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 6: Finale -->
+    <section class="scene" data-scene="6">
+      <div class="scene-inner center-text">
+        <div class="keepsake-vinyl anim-in">
+          <img src="./assets/keepsake.jpg" alt="Vintage vinyl record spinning with colorful tangerine, teal and magenta starburst ribbons" />
+        </div>
+        <p class="kicker anim-in d1">Encore &middot; Side B starts whenever you want</p>
+        <h2 class="display-lg anim-in d2">Keep shining all year, <em>Kirti.</em></h2>
+        <p class="subline compact anim-in d3">Whenever you need a boost, drop the needle back on this card and fire off another starburst.</p>
+
+        <div class="insta-card anim-in d4">
+          <p class="insta-prompt">If you liked this, put a story on Insta &amp; muje mention kar dena</p>
+          <div class="insta-row">
+            <a class="insta-handle" href="https://instagram.com/i_m_manish_chouhan" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              @i_m_manish_chouhan
+            </a>
+            <button id="copyHandleBtn" class="insta-copy-btn" type="button">Copy handle</button>
+          </div>
+          <p id="copyStatus" class="insta-status" aria-live="polite"></p>
+        </div>
+
+        <div class="finale-actions anim-in d4">
+          <button id="encoreBtn" class="btn btn-hot" type="button">Fire encore bursts</button>
+          <button id="replayBtn" class="btn btn-outline" type="button">Spin from start</button>
+        </div>
+        <p class="made-by anim-in d4">Pressed for Kirti &middot; by Manish</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom-nav">
+    <button id="prevBtn" class="nav-pill" type="button">&larr; Back</button>
+    <span id="navHint" class="nav-hint">Tap Next anytime</span>
+    <button id="nextBtn" class="nav-pill nav-hot" type="button">Next &rarr;</button>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
